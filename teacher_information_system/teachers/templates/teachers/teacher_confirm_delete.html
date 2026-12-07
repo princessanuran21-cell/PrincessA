@@ -1,0 +1,163 @@
+
+{% extends 'teachers/base.html' %}
+
+{% block body_class %}
+teacher-form-page
+{% endblock %}
+
+{% block header_note %}
+Workspace / Teachers / Delete Record
+{% endblock %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <!-- PAGE HEADING -->
+
+    <section class="page-heading">
+
+        <div>
+
+            <p class="eyebrow">
+
+                <i class="bi bi-person-dash"></i>
+                FACULTY MANAGEMENT
+
+            </p>
+
+            <h1>Delete Teacher</h1>
+
+            <p class="page-description">
+
+                Review the selected teacher record
+                before confirming its removal.
+
+            </p>
+
+        </div>
+
+        <a href="{% url 'teacher_list' %}"
+           class="btn btn-secondary">
+
+            <i class="bi bi-arrow-left"></i>
+            Back to Teachers
+
+        </a>
+
+    </section>
+
+    <!-- DELETE CONFIRMATION CARD -->
+
+    <form id="delete-teacher-form"
+          class="delete-card"
+          method="POST">
+
+        {% csrf_token %}
+
+        <!-- WARNING ICON -->
+
+        <div class="delete-icon">
+
+            <i class="bi bi-trash3"></i>
+
+        </div>
+
+        <h2>Delete this teacher?</h2>
+
+        <p class="delete-description">
+
+            Are you sure you want to remove this
+            teacher record from the system?
+
+            This action cannot be undone through
+            this page.
+
+        </p>
+
+        <!-- TEACHER INFORMATION PREVIEW -->
+
+        <div class="delete-summary">
+
+            <!-- Teacher Initials -->
+
+            <div class="student-avatar"
+                 style="
+                    width: 60px;
+                    height: 60px;
+                    margin: 0 auto 15px;
+                    font-size: 20px;
+                 ">
+
+                {{ teacher.first_name|slice:":1"|upper }}{{ teacher.last_name|slice:":1"|upper }}
+
+            </div>
+
+            <p>Selected Teacher</p>
+
+            <!-- Teacher Name -->
+
+            <strong>
+
+                {{ teacher.first_name }}
+                {{ teacher.last_name }}
+
+            </strong>
+
+            <!-- Teacher ID -->
+
+            <p class="mt-2 mb-2">
+
+                Teacher ID: {{ teacher.teacher_id }}
+
+            </p>
+
+            <!-- Email Address -->
+
+            <p class="mb-3">
+
+                <i class="bi bi-envelope"></i>
+
+                {{ teacher.email }}
+
+            </p>
+
+            <!-- Department -->
+
+            <span class="department-badge">
+
+                <i class="bi bi-building"></i>
+
+                {{ teacher.department }}
+
+            </span>
+
+        </div>
+
+        <!-- CONFIRMATION BUTTONS -->
+
+        <div class="delete-actions">
+
+            <a href="{% url 'teacher_list' %}"
+               class="btn btn-secondary">
+
+                <i class="bi bi-x-circle"></i>
+                Cancel
+
+            </a>
+
+            <button type="submit"
+                    class="btn btn-danger">
+
+                <i class="bi bi-trash3"></i>
+                Confirm Delete
+
+            </button>
+
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}

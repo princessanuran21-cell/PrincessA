@@ -1,0 +1,291 @@
+
+{% extends 'teachers/base.html' %}
+
+{% block body_class %}
+teacher-form-page
+{% endblock %}
+
+{% block header_note %}
+Workspace / Teachers / Manage Record
+{% endblock %}
+
+{% block content %}
+
+<div class="container mt-4 teacher-form-page-content">
+
+    <!-- PAGE HEADING -->
+
+    <section class="page-heading form-page-heading">
+
+        <div>
+
+            <p class="eyebrow">
+
+                <i class="bi bi-person-vcard"></i>
+                FACULTY MANAGEMENT
+
+            </p>
+
+            <h1>{{ title|default:"Add Teacher" }}</h1>
+
+            <p class="page-description">
+
+                {% if title == "Update Teacher" %}
+
+                    Review and update the teacher's
+                    personal and professional information.
+
+                {% else %}
+
+                    Complete the information below
+                    to register a new teacher.
+
+                {% endif %}
+
+            </p>
+
+        </div>
+
+        <a href="{% url 'teacher_list' %}"
+           class="btn btn-secondary">
+
+            <i class="bi bi-arrow-left"></i>
+            Back to Teachers
+
+        </a>
+
+    </section>
+
+    <!-- TEACHER FORM -->
+
+    <form id="teacher-form"
+          class="student-form teacher-form"
+          method="POST">
+
+        {% csrf_token %}
+
+        <!-- FORM HEADER -->
+
+        <div class="form-card-heading">
+
+            <div class="form-card-icon">
+
+                <i class="bi bi-person-vcard"></i>
+
+            </div>
+
+            <div>
+
+                <h2>Teacher Information Form</h2>
+
+                <p>
+                    Fields marked with an asterisk (*)
+                    are required.
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="form-content">
+
+            <!-- General Form Errors -->
+
+            {% if form.non_field_errors %}
+
+                <div class="alert alert-danger">
+
+                    {{ form.non_field_errors }}
+
+                </div>
+
+            {% endif %}
+
+            <!-- PERSONAL INFORMATION -->
+
+            <h3 class="form-section-title">
+
+                <i class="bi bi-person"></i>
+                Personal Information
+
+            </h3>
+
+            <div class="student-form-grid">
+
+                <!-- First Name -->
+
+                <div class="form-field">
+
+                    <label for="{{ form.first_name.id_for_label }}">
+
+                        First Name
+                        <span class="required-mark">*</span>
+
+                    </label>
+
+                    {{ form.first_name }}
+                    {{ form.first_name.errors }}
+
+                </div>
+
+                <!-- Last Name -->
+
+                <div class="form-field">
+
+                    <label for="{{ form.last_name.id_for_label }}">
+
+                        Last Name
+                        <span class="required-mark">*</span>
+
+                    </label>
+
+                    {{ form.last_name }}
+                    {{ form.last_name.errors }}
+
+                </div>
+
+                <!-- Email Address -->
+
+                <div class="form-field">
+
+                    <label for="{{ form.email.id_for_label }}">
+
+                        Email Address
+                        <span class="required-mark">*</span>
+
+                    </label>
+
+                    {{ form.email }}
+                    {{ form.email.errors }}
+
+                </div>
+
+                <!-- Contact Number -->
+
+                <div class="form-field">
+
+                    <label for="{{ form.contact_number.id_for_label }}">
+
+                        Contact Number
+
+                        <span class="optional-mark">
+                            Optional
+                        </span>
+
+                    </label>
+
+                    {{ form.contact_number }}
+                    {{ form.contact_number.errors }}
+
+                </div>
+
+            </div>
+
+            <hr class="form-divider">
+
+            <!-- PROFESSIONAL INFORMATION -->
+
+            <h3 class="form-section-title">
+
+                <i class="bi bi-briefcase"></i>
+                Professional Information
+
+            </h3>
+
+            <div class="student-form-grid">
+
+                <!-- Automatic Teacher ID -->
+
+                <div class="form-field">
+
+                    <label for="teacher-id">
+
+                        Teacher ID
+                        <span class="required-mark">*</span>
+
+                    </label>
+
+                    <input
+                        id="teacher-id"
+                        class="form-control"
+                        value="{{ next_teacher_id }}"
+                        readonly
+                        aria-describedby="teacher-id-hint"
+                    >
+
+                    <p class="form-text"
+                       id="teacher-id-hint">
+
+                        <i class="bi bi-info-circle"></i>
+
+                        {% if title == "Update Teacher" %}
+
+                            Teacher ID cannot be changed.
+
+                        {% else %}
+
+                            Automatically assigned.
+                            The next available ID is shown.
+
+                        {% endif %}
+
+                    </p>
+
+                </div>
+
+                <!-- Department -->
+
+                <div class="form-field">
+
+                    <label for="{{ form.department.id_for_label }}">
+
+                        Department
+                        <span class="required-mark">*</span>
+
+                    </label>
+
+                    {{ form.department }}
+                    {{ form.department.errors }}
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- FORM BUTTONS -->
+
+        <div class="student-form-actions">
+
+            <a href="{% url 'teacher_list' %}"
+               class="btn btn-secondary">
+
+                <i class="bi bi-x-circle"></i>
+                Cancel
+
+            </a>
+
+            <button type="submit"
+                    class="btn btn-primary">
+
+                <i class="bi bi-check2-circle"></i>
+
+                {% if title == "Update Teacher" %}
+
+                    Save Changes
+
+                {% else %}
+
+                    Save Teacher
+
+                {% endif %}
+
+            </button>
+
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}

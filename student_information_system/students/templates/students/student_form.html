@@ -1,0 +1,300 @@
+
+{% extends 'students/base.html' %}
+
+{% block body_class %}student-form-page{% endblock %}
+
+{% block brand_name %}
+Student Information System
+{% endblock %}
+
+{% block header_note %}
+Workspace / Students / Manage Record
+{% endblock %}
+
+{% block content %}
+
+<div class="container mt-4 student-form-page-content">
+
+    <!-- PAGE HEADING -->
+
+    <section class="page-heading form-page-heading">
+
+        <div>
+
+            <p class="eyebrow">
+                <i class="bi bi-person-vcard"></i>
+                STUDENT MANAGEMENT
+            </p>
+
+            <h1>{{ title|default:"Add Student" }}</h1>
+
+            <p class="page-description">
+
+                {% if title == "Update Student" %}
+
+                    Review and update the student's
+                    personal and academic information.
+
+                {% else %}
+
+                    Complete the information below
+                    to register a new student.
+
+                {% endif %}
+
+            </p>
+
+        </div>
+
+        <a href="{% url 'student_list' %}"
+           class="btn btn-secondary">
+
+            <i class="bi bi-arrow-left"></i>
+            Back to Students
+
+        </a>
+
+    </section>
+
+    <!-- STUDENT FORM -->
+
+    <form id="student-form"
+          class="student-form"
+          method="POST">
+
+        {% csrf_token %}
+
+        <!-- FORM HEADER -->
+
+        <div class="form-card-heading">
+
+            <div class="form-card-icon">
+
+                <i class="bi bi-person-vcard"></i>
+
+            </div>
+
+            <div>
+
+                <h2>Student Information Form</h2>
+
+                <p>
+                    Fields marked with an asterisk (*)
+                    are required.
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="form-content">
+
+            <!-- General Form Errors -->
+
+            {% if form.non_field_errors %}
+
+                <div class="alert alert-danger">
+
+                    {{ form.non_field_errors }}
+
+                </div>
+
+            {% endif %}
+
+            <!-- PERSONAL INFORMATION -->
+
+            <h3 class="form-section-title">
+
+                <i class="bi bi-person"></i>
+                Personal Information
+
+            </h3>
+
+            <div class="student-form-grid">
+
+                <!-- First Name -->
+
+                <div class="form-field">
+
+                    <label for="{{ form.first_name.id_for_label }}">
+
+                        First Name
+                        <span class="required-mark">*</span>
+
+                    </label>
+
+                    {{ form.first_name }}
+                    {{ form.first_name.errors }}
+
+                </div>
+
+                <!-- Last Name -->
+
+                <div class="form-field">
+
+                    <label for="{{ form.last_name.id_for_label }}">
+
+                        Last Name
+                        <span class="required-mark">*</span>
+
+                    </label>
+
+                    {{ form.last_name }}
+                    {{ form.last_name.errors }}
+
+                </div>
+
+                <!-- Middle Name -->
+
+                <div class="form-field">
+
+                    <label for="{{ form.middle_name.id_for_label }}">
+
+                        Middle Name
+
+                        <span class="optional-mark">
+                            Optional
+                        </span>
+
+                    </label>
+
+                    {{ form.middle_name }}
+                    {{ form.middle_name.errors }}
+
+                </div>
+
+                <!-- Age -->
+
+                <div class="form-field">
+
+                    <label for="{{ form.age.id_for_label }}">
+
+                        Age
+                        <span class="required-mark">*</span>
+
+                    </label>
+
+                    {{ form.age }}
+                    {{ form.age.errors }}
+
+                </div>
+
+                <!-- Email -->
+
+                <div class="form-field">
+
+                    <label for="{{ form.email.id_for_label }}">
+
+                        Email Address
+                        <span class="required-mark">*</span>
+
+                    </label>
+
+                    {{ form.email }}
+                    {{ form.email.errors }}
+
+                </div>
+
+            </div>
+
+            <hr class="form-divider">
+
+            <!-- ACADEMIC INFORMATION -->
+
+            <h3 class="form-section-title">
+
+                <i class="bi bi-mortarboard"></i>
+                Academic Information
+
+            </h3>
+
+            <div class="student-form-grid">
+
+                <!-- Student ID -->
+
+                <div class="form-field">
+
+                    <label for="{{ form.student_id.id_for_label }}">
+
+                        Student ID
+                        <span class="required-mark">*</span>
+
+                    </label>
+
+                    {{ form.student_id }}
+                    {{ form.student_id.errors }}
+
+                </div>
+
+                <!-- Course -->
+
+                <div class="form-field">
+
+                    <label for="{{ form.course.id_for_label }}">
+
+                        Course
+                        <span class="required-mark">*</span>
+
+                    </label>
+
+                    {{ form.course }}
+                    {{ form.course.errors }}
+
+                </div>
+
+                <!-- Year Level -->
+
+                <div class="form-field">
+
+                    <label for="{{ form.year_level.id_for_label }}">
+
+                        Year Level
+                        <span class="required-mark">*</span>
+
+                    </label>
+
+                    {{ form.year_level }}
+                    {{ form.year_level.errors }}
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- FORM BUTTONS -->
+
+        <div class="student-form-actions">
+
+            <a href="{% url 'student_list' %}"
+               class="btn btn-secondary">
+
+                <i class="bi bi-x-circle"></i>
+                Cancel
+
+            </a>
+
+            <button type="submit"
+                    class="btn btn-primary">
+
+                <i class="bi bi-check2-circle"></i>
+
+                {% if title == "Update Student" %}
+
+                    Save Changes
+
+                {% else %}
+
+                    Save Student
+
+                {% endif %}
+
+            </button>
+
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}

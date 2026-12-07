@@ -1,0 +1,152 @@
+
+{% extends 'students/base.html' %}
+
+{% block body_class %}student-form-page{% endblock %}
+
+{% block brand_name %}
+Student Information System
+{% endblock %}
+
+{% block header_note %}
+Workspace / Students / Delete Record
+{% endblock %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <!-- PAGE HEADING -->
+
+    <section class="page-heading">
+
+        <div>
+
+            <p class="eyebrow">
+
+                <i class="bi bi-person-dash"></i>
+                STUDENT MANAGEMENT
+
+            </p>
+
+            <h1>Delete Student</h1>
+
+            <p class="page-description">
+
+                Review the selected record before
+                confirming its removal.
+
+            </p>
+
+        </div>
+
+        <a href="{% url 'student_list' %}"
+           class="btn btn-secondary">
+
+            <i class="bi bi-arrow-left"></i>
+            Back to Students
+
+        </a>
+
+    </section>
+
+    <!-- DELETE CONFIRMATION CARD -->
+
+    <form id="delete-student-form"
+          class="delete-card"
+          method="POST">
+
+        {% csrf_token %}
+
+        <!-- Warning Icon -->
+
+        <div class="delete-icon">
+
+            <i class="bi bi-trash3"></i>
+
+        </div>
+
+        <h2>Delete this student?</h2>
+
+        <p class="delete-description">
+
+            Are you sure you want to remove this
+            student record from the system?
+
+            This action cannot be undone through
+            this page.
+
+        </p>
+
+        <!-- STUDENT INFORMATION PREVIEW -->
+
+        <div class="delete-summary">
+
+            <div class="student-avatar"
+                 style="
+                    width: 55px;
+                    height: 55px;
+                    margin: 0 auto 14px;
+                    font-size: 19px;
+                 ">
+
+                {{ student.first_name|slice:":1"|upper }}{{ student.last_name|slice:":1"|upper }}
+
+            </div>
+
+            <p>Selected Student</p>
+
+            <strong>
+
+                {{ student.first_name }}
+                {{ student.middle_name|default_if_none:"" }}
+                {{ student.last_name }}
+
+            </strong>
+
+            <p class="mt-2 mb-2">
+
+                Student ID: {{ student.student_id }}
+
+            </p>
+
+            <span class="course-badge">
+
+                {{ student.course }}
+
+            </span>
+
+            <span class="year-badge">
+
+                Year {{ student.year_level }}
+
+            </span>
+
+        </div>
+
+        <!-- CONFIRMATION BUTTONS -->
+
+        <div class="delete-actions">
+
+            <a href="{% url 'student_list' %}"
+               class="btn btn-secondary">
+
+                <i class="bi bi-x-circle"></i>
+                Cancel
+
+            </a>
+
+            <button type="submit"
+                    class="btn btn-danger">
+
+                <i class="bi bi-trash3"></i>
+                Confirm Delete
+
+            </button>
+
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}

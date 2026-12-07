@@ -1,0 +1,566 @@
+
+{% extends 'students/base.html' %}
+
+{% block brand_name %}
+Student Information System
+{% endblock %}
+
+{% block header_note %}
+Workspace / Students
+{% endblock %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <!-- PAGE HEADING -->
+
+    <section class="page-heading">
+
+        <div>
+
+            <p class="eyebrow">
+                <i class="bi bi-mortarboard"></i>
+                ACADEMIC MANAGEMENT
+            </p>
+
+            <h1>Student Directory</h1>
+
+            <p class="page-description">
+                View, organize, and manage student
+                information in one place.
+            </p>
+
+        </div>
+
+        <a href="{% url 'student_create' %}"
+           class="btn btn-primary add-student-button">
+
+            <i class="bi bi-person-plus"></i>
+            Add New Student
+
+        </a>
+
+    </section>
+
+    <!-- SUMMARY CARDS -->
+
+    <section class="summary-grid">
+
+        <!-- Total Students -->
+
+        <article class="summary-card">
+
+            <div class="summary-card-top">
+
+                <span>Total Students</span>
+
+                <div class="summary-icon">
+                    <i class="bi bi-people"></i>
+                </div>
+
+            </div>
+
+            <strong>{{ total_students }}</strong>
+
+            <p>Registered student records</p>
+
+        </article>
+
+        <!-- Total Courses -->
+
+        <article class="summary-card">
+
+            <div class="summary-card-top">
+
+                <span>Academic Courses</span>
+
+                <div class="summary-icon">
+                    <i class="bi bi-book"></i>
+                </div>
+
+            </div>
+
+            <strong>{{ total_courses }}</strong>
+
+            <p>Courses represented</p>
+
+        </article>
+
+        <!-- Total Year Levels -->
+
+        <article class="summary-card">
+
+            <div class="summary-card-top">
+
+                <span>Year Levels</span>
+
+                <div class="summary-icon">
+                    <i class="bi bi-layers"></i>
+                </div>
+
+            </div>
+
+            <strong>{{ total_year_levels }}</strong>
+
+            <p>Year levels represented</p>
+
+        </article>
+
+    </section>
+
+    <!-- STUDENT RECORDS -->
+
+    <section class="records-panel">
+
+        <div class="records-heading">
+
+            <div>
+
+                <h2>
+                    <i class="bi bi-person-lines-fill"></i>
+                    Student Records
+                </h2>
+
+                <p>
+                    {{ result_count }}
+                    student{{ result_count|pluralize }} found
+                </p>
+
+            </div>
+
+            {% if students.paginator.num_pages > 1 %}
+
+                <span class="page-status">
+
+                    Page {{ students.number }}
+                    of {{ students.paginator.num_pages }}
+
+                </span>
+
+            {% endif %}
+
+        </div>
+
+        <!-- SEARCH AND FILTER -->
+
+        <form method="GET" class="filter-panel">
+
+            <div class="filter-search">
+
+                <label for="student-search">
+                    Search Students
+                </label>
+
+                <div class="search-input">
+
+                    <i class="bi bi-search"></i>
+
+                    <input
+                        id="student-search"
+                        type="search"
+                        name="q"
+                        class="form-control"
+                        placeholder="Search name or student ID..."
+                        value="{{ search_query }}"
+                    >
+
+                </div>
+
+            </div>
+
+            <!-- Course Filter -->
+
+            <div class="filter-select">
+
+                <label for="course-filter">
+                    Course
+                </label>
+
+                <select
+                    id="course-filter"
+                    name="course"
+                    class="form-select"
+                >
+
+                    <option value="">All Courses</option>
+
+                    {% for course in courses %}
+
+                        <option
+                            value="{{ course }}"
+                            {% if course_filter == course %}
+                                selected
+                            {% endif %}
+                        >
+
+                            {{ course }}
+
+                        </option>
+
+                    {% endfor %}
+
+                </select>
+
+            </div>
+
+            <!-- Year Level Filter -->
+
+            <div class="filter-select">
+
+                <label for="year-level-filter">
+                    Year Level
+                </label>
+
+                <select
+                    id="year-level-filter"
+                    name="year_level"
+                    class="form-select"
+                >
+
+                    <option value="">All Year Levels</option>
+
+                    {% for level in "1234" %}
+
+                        <option
+                            value="{{ level }}"
+                            {% if year_level_filter == level %}
+                                selected
+                            {% endif %}
+                        >
+
+                            Year {{ level }}
+
+                        </option>
+
+                    {% endfor %}
+
+                </select>
+
+            </div>
+
+            <!-- Filter Buttons -->
+
+            <div class="filter-actions">
+
+                <button type="submit"
+                        class="btn btn-primary">
+
+                    <i class="bi bi-funnel"></i>
+                    Filter
+
+                </button>
+
+                <a href="{% url 'student_list' %}"
+                   class="btn btn-secondary">
+
+                    <i class="bi bi-arrow-clockwise"></i>
+                    Clear
+
+                </a>
+
+            </div>
+
+        </form>
+
+        <!-- STUDENT TABLE -->
+
+        <div class="table-responsive">
+
+            <table class="table align-middle">
+
+                <thead>
+
+                    <tr>
+                        <th>Student Information</th>
+                        <th>Age</th>
+                        <th>Email Address</th>
+                        <th>Course</th>
+                        <th>Year Level</th>
+                        <th>Actions</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for student in students %}
+
+                        <tr>
+
+                            <!-- Student Name and ID -->
+
+                            <td>
+
+                                <div class="student-name-cell">
+
+                                    <div class="student-avatar">
+
+                                        {{ student.first_name|slice:":1"|upper }}{{ student.last_name|slice:":1"|upper }}
+
+                                    </div>
+
+                                    <div>
+
+                                        <div class="student-fullname">
+
+                                            {{ student.first_name }}
+                                            {{ student.middle_name|default_if_none:"" }}
+                                            {{ student.last_name }}
+
+                                        </div>
+
+                                        <div class="student-id-cell">
+
+                                            ID: {{ student.student_id }}
+
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                            </td>
+
+                            <!-- Age -->
+
+                            <td>{{ student.age }}</td>
+
+                            <!-- Email -->
+
+                            <td>{{ student.email }}</td>
+
+                            <!-- Course -->
+
+                            <td>
+
+                                <span class="course-badge">
+                                    {{ student.course }}
+                                </span>
+
+                            </td>
+
+                            <!-- Year Level -->
+
+                            <td>
+
+                                <span class="year-badge">
+                                    Year {{ student.year_level }}
+                                </span>
+
+                            </td>
+
+                            <!-- Actions -->
+
+                            <td class="action-cell">
+
+                                <div class="action-buttons">
+
+                                    <a href="{% url 'student_update' student.pk %}"
+                                       class="btn btn-warning btn-sm"
+                                       title="Edit student">
+
+                                        <i class="bi bi-pencil-square"></i>
+                                        Edit
+
+                                    </a>
+
+                                    <a href="{% url 'student_delete' student.pk %}"
+                                       class="btn btn-danger btn-sm"
+                                       title="Delete student">
+
+                                        <i class="bi bi-trash3"></i>
+                                        Delete
+
+                                    </a>
+
+                                </div>
+
+                            </td>
+
+                        </tr>
+
+                    {% empty %}
+
+                        <tr>
+
+                            <td colspan="6" class="empty-state">
+
+                                <i class="bi bi-inbox"></i>
+
+                                <strong>No students found</strong>
+
+                                <p class="mt-2 mb-0">
+
+                                    Try changing your search filters
+                                    or add a new student record.
+
+                                </p>
+
+                            </td>
+
+                        </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <!-- PAGINATION -->
+
+        {% if students.paginator.num_pages > 1 %}
+
+        <div class="pagination-container">
+
+            <span class="page-status">
+
+                Showing {{ students.start_index }}
+                to {{ students.end_index }}
+                of {{ result_count }} students
+
+            </span>
+
+            <nav aria-label="Student list pages">
+
+                <ul class="pagination">
+
+                    <!-- First Page -->
+
+                    <li class="page-item
+                        {% if not students.has_previous %}
+                            disabled
+                        {% endif %}">
+
+                        {% if students.has_previous %}
+
+                            <a class="page-link"
+                               href="{% querystring page=1 %}">
+
+                                First
+
+                            </a>
+
+                        {% else %}
+
+                            <span class="page-link">
+                                First
+                            </span>
+
+                        {% endif %}
+
+                    </li>
+
+                    <!-- Previous Page -->
+
+                    <li class="page-item
+                        {% if not students.has_previous %}
+                            disabled
+                        {% endif %}">
+
+                        {% if students.has_previous %}
+
+                            <a class="page-link"
+                               href="{% querystring page=students.previous_page_number %}">
+
+                                <i class="bi bi-chevron-left"></i>
+
+                            </a>
+
+                        {% else %}
+
+                            <span class="page-link">
+                                <i class="bi bi-chevron-left"></i>
+                            </span>
+
+                        {% endif %}
+
+                    </li>
+
+                    <!-- Page Numbers -->
+
+                    {% for page_number in students.paginator.page_range %}
+
+                        <li class="page-item
+                            {% if students.number == page_number %}
+                                active
+                            {% endif %}">
+
+                            <a class="page-link"
+                               href="{% querystring page=page_number %}">
+
+                                {{ page_number }}
+
+                            </a>
+
+                        </li>
+
+                    {% endfor %}
+
+                    <!-- Next Page -->
+
+                    <li class="page-item
+                        {% if not students.has_next %}
+                            disabled
+                        {% endif %}">
+
+                        {% if students.has_next %}
+
+                            <a class="page-link"
+                               href="{% querystring page=students.next_page_number %}">
+
+                                <i class="bi bi-chevron-right"></i>
+
+                            </a>
+
+                        {% else %}
+
+                            <span class="page-link">
+                                <i class="bi bi-chevron-right"></i>
+                            </span>
+
+                        {% endif %}
+
+                    </li>
+
+                    <!-- Last Page -->
+
+                    <li class="page-item
+                        {% if not students.has_next %}
+                            disabled
+                        {% endif %}">
+
+                        {% if students.has_next %}
+
+                            <a class="page-link"
+                               href="{% querystring page=students.paginator.num_pages %}">
+
+                                Last
+
+                            </a>
+
+                        {% else %}
+
+                            <span class="page-link">
+                                Last
+                            </span>
+
+                        {% endif %}
+
+                    </li>
+
+                </ul>
+
+            </nav>
+
+        </div>
+
+        {% endif %}
+
+    </section>
+
+</div>
+
+{% endblock %}

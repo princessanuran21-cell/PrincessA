@@ -1,0 +1,1453 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PQA | Academic Management Portal</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* ========================================
+           COLOR THEME
+        ======================================== */
+
+        :root {
+            --primary: #a65d83;
+            --primary-dark: #884665;
+            --sidebar: #35243e;
+            --sidebar-hover: #62425f;
+            --background: #f8f6fa;
+            --surface: #ffffff;
+            --soft-pink: #f3e5ee;
+            --soft-purple: #eee7f5;
+            --text: #35243e;
+            --muted: #817487;
+            --border: #e8dfe9;
+            --danger: #c34c68;
+            --success: #39856b;
+            --shadow: 0 5px 24px rgba(53, 36, 62, 0.05);
+
+            --ink: var(--text);
+            --paper: var(--surface);
+            --line: var(--border);
+            --canvas: var(--background);
+            --soft-gray: var(--soft-pink);
+            --charcoal: var(--primary-dark);
+        }
+
+        /* Dark Mode */
+
+        body.dark-mode {
+            --background: #1d1722;
+            --surface: #29212f;
+            --sidebar: #211827;
+            --sidebar-hover: #56374f;
+            --soft-pink: #432d40;
+            --soft-purple: #382d45;
+            --text: #f3eaf5;
+            --muted: #b8a8bf;
+            --border: #44364c;
+            --primary: #c987ac;
+            --primary-dark: #b76c95;
+            --shadow: 0 5px 24px rgba(0, 0, 0, 0.12);
+            color-scheme: dark;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            padding-left: 255px;
+            background: var(--background);
+            color: var(--text);
+            font-family: "Inter", sans-serif;
+            font-size: 14px;
+            transition: background 0.25s, color 0.25s;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: "Poppins", sans-serif;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        /* ========================================
+           SIDEBAR
+        ======================================== */
+
+        .sidebar {
+            position: fixed;
+            inset: 0 auto 0 0;
+            width: 255px;
+            height: 100vh;
+            background: var(--sidebar);
+            color: white;
+            padding: 26px 18px;
+            display: flex;
+            flex-direction: column;
+            z-index: 1050;
+            transition: transform 0.3s;
+            overflow-y: auto;
+        }
+
+        .sidebar-brand {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            padding: 4px 7px 28px;
+            border-bottom: 1px solid rgba(255,255,255,0.12);
+        }
+
+        .logo-box {
+            width: 49px;
+            height: 49px;
+            flex-shrink: 0;
+            border-radius: 15px;
+            background: linear-gradient(135deg, #d397b9, #a65d83);
+            display: grid;
+            place-items: center;
+            font-size: 25px;
+            color: white;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.12);
+        }
+
+        .brand-title {
+            margin: 0;
+            color: white;
+            font-size: 23px;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+        .brand-subtitle {
+            font-size: 10px;
+            color: #cdbbd3;
+            letter-spacing: 0.5px;
+        }
+
+        .navigation-label {
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            color: #bba5c4;
+            margin: 32px 13px 13px;
+        }
+
+        .sidebar-link {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            padding: 14px 16px;
+            margin-bottom: 7px;
+            border-radius: 11px;
+            color: #dfd2e5;
+            font-size: 13px;
+            font-weight: 500;
+            transition: 0.2s;
+        }
+
+        .sidebar-link i {
+            font-size: 19px;
+        }
+
+        .sidebar-link:hover {
+            background: var(--sidebar-hover);
+            color: white;
+        }
+
+        .sidebar-link.active {
+            background: linear-gradient(100deg, #a65d83, #825477);
+            color: white;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .sidebar-link .arrow {
+            margin-left: auto;
+            font-size: 12px;
+        }
+
+        .sidebar-bottom {
+            margin-top: auto;
+        }
+
+        .sidebar-info {
+            padding: 17px;
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 13px;
+            margin-bottom: 18px;
+        }
+
+        .sidebar-info i {
+            color: #dda9c9;
+            font-size: 24px;
+        }
+
+        .sidebar-info h6 {
+            color: white;
+            font-size: 13px;
+            margin: 10px 0 6px;
+        }
+
+        .sidebar-info p {
+            font-size: 11px;
+            color: #cbb9d1;
+            line-height: 1.7;
+            margin: 0;
+        }
+
+        .sidebar-copyright {
+            text-align: center;
+            font-size: 10px;
+            color: #bba5c4;
+        }
+
+        /* ========================================
+           HEADER
+        ======================================== */
+
+        .site-header {
+            position: sticky;
+            top: 0;
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+            z-index: 1000;
+        }
+
+        .header-inner {
+            min-height: 79px;
+            padding: 14px 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .header-label {
+            font-size: 10px;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 3px;
+        }
+
+        .brand {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 17px;
+        }
+
+        .clock-container {
+            text-align: right;
+            padding-right: 17px;
+            border-right: 1px solid var(--border);
+        }
+
+        #live-clock {
+            color: var(--text);
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        #live-date {
+            font-size: 10px;
+            color: var(--muted);
+        }
+
+        .icon-button {
+            width: 39px;
+            height: 39px;
+            border: 1px solid var(--border);
+            background: var(--surface);
+            color: var(--primary);
+            border-radius: 11px;
+            display: grid;
+            place-items: center;
+            font-size: 17px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .icon-button:hover {
+            background: var(--soft-pink);
+        }
+
+        .profile {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .profile-avatar {
+            width: 42px;
+            height: 42px;
+            background: var(--soft-pink);
+            border: 1px solid var(--border);
+            color: var(--primary);
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            font-size: 21px;
+        }
+
+        .profile-name {
+            color: var(--text);
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .profile-role {
+            color: var(--muted);
+            font-size: 10px;
+        }
+
+        .menu-toggle {
+            display: none;
+        }
+
+        .sidebar-overlay {
+            display: none;
+        }
+
+        /* ========================================
+           MAIN CONTENT
+        ======================================== */
+
+        main {
+            flex: 1;
+            min-width: 0;
+            padding: 28px 30px 40px;
+        }
+
+        main > .container {
+            max-width: 1600px;
+            padding: 0;
+        }
+
+        main > .container.mt-4 {
+            margin-top: 0 !important;
+        }
+
+        .eyebrow {
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: var(--primary);
+            margin-bottom: 9px;
+        }
+
+        .page-heading {
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            padding: 30px;
+            background: linear-gradient(
+                120deg,
+                var(--soft-pink),
+                var(--soft-purple)
+            );
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            margin-bottom: 25px;
+        }
+
+        .page-heading::after {
+            content: "";
+            position: absolute;
+            width: 220px;
+            height: 220px;
+            border: 35px solid rgba(166,93,131,0.06);
+            border-radius: 50%;
+            right: -50px;
+            top: -85px;
+            pointer-events: none;
+        }
+
+        .page-heading > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        .page-heading h1 {
+            font-size: clamp(24px, 3vw, 33px);
+            font-weight: 600;
+            letter-spacing: -1px;
+            margin: 0;
+        }
+
+        .page-description {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.7;
+            margin: 7px 0 0;
+        }
+
+        .page-heading-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        /* ========================================
+           BUTTONS
+        ======================================== */
+
+        .btn {
+            border-radius: 9px;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 11px 17px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            transition: 0.2s;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn-primary {
+            background: #a65d83;
+            border-color: #a65d83;
+            color: white;
+        }
+
+        .btn-primary:hover,
+        .btn-primary:focus,
+        .btn-primary:active {
+            background: #884665 !important;
+            border-color: #884665 !important;
+            color: white;
+        }
+
+        .btn-secondary {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            color: var(--text);
+        }
+
+        .btn-secondary:hover {
+            background: var(--soft-pink);
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-warning {
+            background: var(--soft-purple);
+            color: var(--primary);
+            border: 1px solid var(--border);
+        }
+
+        .btn-warning:hover {
+            background: var(--primary-dark);
+            color: white;
+            border-color: var(--primary-dark);
+        }
+
+        .btn-danger {
+            background: #c34c68;
+            color: white;
+            border-color: #c34c68;
+        }
+
+        .btn-danger:hover {
+            background: #a73550;
+            border-color: #a73550;
+            color: white;
+        }
+
+        .btn-sm {
+            padding: 7px 11px;
+            font-size: 11px;
+        }
+
+        /* ========================================
+           SUMMARY CARDS
+        ======================================== */
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 19px;
+            margin-bottom: 25px;
+        }
+
+        .summary-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 17px;
+            padding: 22px;
+            box-shadow: var(--shadow);
+            transition: 0.25s;
+        }
+
+        .summary-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--primary);
+        }
+
+        .summary-card-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            color: var(--muted);
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .summary-icon {
+            display: grid;
+            place-items: center;
+            width: 46px;
+            height: 46px;
+            border-radius: 13px;
+            background: var(--soft-pink);
+            color: var(--primary);
+            font-size: 22px;
+        }
+
+        .summary-card:nth-child(2) .summary-icon {
+            background: var(--soft-purple);
+        }
+
+        .summary-card:nth-child(3) .summary-icon {
+            background: var(--soft-pink);
+        }
+
+        .summary-icon svg {
+            width: 22px;
+            height: 22px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 1.7;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .summary-card strong {
+            display: block;
+            margin-top: 10px;
+            font-family: "Poppins", sans-serif;
+            font-size: 32px;
+            font-weight: 600;
+        }
+
+        .summary-card p {
+            margin: 3px 0 0;
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        /* ========================================
+           RECORDS AND FILTERS
+        ======================================== */
+
+        .records-panel {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 17px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+
+        .records-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 23px;
+        }
+
+        .records-heading h2 {
+            margin: 0;
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .records-heading p {
+            margin: 5px 0 0;
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .page-status {
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        .filter-panel {
+            display: grid;
+            grid-template-columns: minmax(180px, 1.5fr)
+                                   minmax(120px, 1fr)
+                                   minmax(120px, 1fr)
+                                   auto;
+            align-items: end;
+            gap: 12px;
+            padding: 18px;
+            margin: 0 22px 20px;
+            background: var(--background);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+        }
+
+        .filter-panel label {
+            display: block;
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--muted);
+            margin-bottom: 7px;
+        }
+
+        .filter-search {
+            position: relative;
+        }
+
+        .search-input {
+            position: relative;
+        }
+
+        .search-input i {
+            position: absolute;
+            top: 50%;
+            left: 13px;
+            transform: translateY(-50%);
+            color: var(--muted);
+        }
+
+        .search-input input {
+            padding-left: 36px !important;
+        }
+
+        .filter-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        /* ========================================
+           INPUTS AND SELECTS
+        ======================================== */
+
+        .form-control,
+        .form-select,
+        .form-field input,
+        .form-field select,
+        .form-field textarea {
+            width: 100%;
+            min-height: 43px;
+            padding: 11px 13px;
+            background-color: var(--surface);
+            color: var(--text);
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            font-family: "Inter", sans-serif;
+            font-size: 13px;
+            outline: none;
+        }
+
+        .form-control::placeholder,
+        .form-field input::placeholder {
+            color: var(--muted);
+            opacity: 0.8;
+        }
+
+        .form-control:focus,
+        .form-select:focus,
+        .form-field input:focus,
+        .form-field select:focus,
+        .form-field textarea:focus {
+            background-color: var(--surface);
+            color: var(--text);
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(166,93,131,0.12);
+        }
+
+        /* ========================================
+           TABLE
+        ======================================== */
+
+        .table-responsive {
+            overflow-x: auto;
+        }
+
+        .table {
+            margin: 0;
+            font-size: 12px;
+            vertical-align: middle;
+            --bs-table-bg: var(--surface);
+            --bs-table-color: var(--text);
+            --bs-table-border-color: var(--border);
+        }
+
+        .table thead th {
+            background: var(--background);
+            color: var(--muted);
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 0.7px;
+            text-transform: uppercase;
+            white-space: nowrap;
+            padding: 15px 17px;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .table tbody td {
+            padding: 16px 17px;
+            border-bottom: 1px solid var(--border);
+            color: var(--text);
+            background: var(--surface);
+        }
+
+        .table tbody tr:last-child td {
+            border-bottom: 0;
+        }
+
+        .table tbody tr:hover td {
+            background: var(--soft-pink);
+        }
+
+        .student-name-cell {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            min-width: 175px;
+        }
+
+        .student-avatar {
+            width: 37px;
+            height: 37px;
+            flex-shrink: 0;
+            display: grid;
+            place-items: center;
+            background: var(--soft-pink);
+            color: var(--primary);
+            border-radius: 50%;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .student-fullname {
+            font-weight: 600;
+            font-size: 12px;
+        }
+
+        .student-id-cell {
+            font-size: 10px;
+            color: var(--muted);
+            margin-top: 4px;
+        }
+
+        .course-badge,
+        .year-badge {
+            display: inline-block;
+            padding: 6px 10px;
+            border-radius: 7px;
+            font-size: 10px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .course-badge {
+            color: var(--primary);
+            background: var(--soft-pink);
+        }
+
+        .year-badge {
+            color: var(--text);
+            background: var(--soft-purple);
+        }
+
+        .action-cell {
+            white-space: nowrap;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 7px;
+        }
+
+        .empty-state {
+            padding: 55px 20px !important;
+            text-align: center;
+            color: var(--muted) !important;
+        }
+
+        .empty-state i {
+            display: block;
+            font-size: 40px;
+            color: var(--primary);
+            margin-bottom: 12px;
+        }
+
+        /* ========================================
+           PAGINATION
+        ======================================== */
+
+        .pagination {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            margin: 0;
+        }
+
+        .pagination-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            padding: 20px 23px;
+            border-top: 1px solid var(--border);
+        }
+
+        .page-link {
+            border: 1px solid var(--border);
+            background: var(--surface);
+            color: var(--text);
+            border-radius: 7px !important;
+            font-size: 11px;
+            padding: 8px 12px;
+        }
+
+        .page-link:hover {
+            color: var(--primary);
+            background: var(--soft-pink);
+            border-color: var(--primary);
+        }
+
+        .page-item.active .page-link {
+            background: #a65d83;
+            border-color: #a65d83;
+            color: white;
+        }
+
+        .page-item.disabled .page-link {
+            background: var(--background);
+            color: var(--muted);
+            border-color: var(--border);
+        }
+
+        /* ========================================
+           ADD AND EDIT FORM
+        ======================================== */
+
+        .student-form {
+            max-width: 1000px;
+            margin: auto;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+
+        .form-card-heading {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            padding: 24px 28px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .form-card-icon {
+            width: 44px;
+            height: 44px;
+            display: grid;
+            place-items: center;
+            background: var(--soft-pink);
+            color: var(--primary);
+            border-radius: 12px;
+            font-size: 22px;
+        }
+
+        .form-card-heading h2 {
+            font-size: 17px;
+            font-weight: 600;
+            margin: 0;
+        }
+
+        .form-card-heading p {
+            font-size: 11px;
+            color: var(--muted);
+            margin: 4px 0 0;
+        }
+
+        .form-content {
+            padding: 28px;
+        }
+
+        .form-section-title {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .student-form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 21px;
+        }
+
+        .form-field label {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 9px;
+        }
+
+        .required-mark {
+            color: var(--danger);
+            margin-left: 3px;
+        }
+
+        .optional-mark {
+            font-size: 10px;
+            font-weight: 400;
+            color: var(--muted);
+            margin-left: 5px;
+        }
+
+        .form-divider {
+            border: 0;
+            border-top: 1px solid var(--border);
+            margin: 28px 0;
+            opacity: 1;
+        }
+
+        .student-form-actions {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 10px;
+            padding: 20px 28px;
+            border-top: 1px solid var(--border);
+            background: var(--background);
+        }
+
+        .errorlist {
+            list-style: none;
+            padding: 0;
+            margin: 6px 0 0;
+            color: var(--danger);
+            font-size: 11px;
+        }
+
+        /* ========================================
+           DELETE CONFIRMATION
+        ======================================== */
+
+        .delete-card {
+            max-width: 570px;
+            margin: 35px auto;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 35px;
+            text-align: center;
+            box-shadow: var(--shadow);
+        }
+
+        .delete-icon {
+            width: 75px;
+            height: 75px;
+            display: grid;
+            place-items: center;
+            background: rgba(195,76,104,0.12);
+            color: var(--danger);
+            border-radius: 50%;
+            font-size: 34px;
+            margin: 0 auto 22px;
+        }
+
+        .delete-card h2 {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .delete-description {
+            color: var(--muted);
+            line-height: 1.8;
+            font-size: 13px;
+        }
+
+        .delete-summary {
+            padding: 18px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            background: var(--background);
+            margin: 23px 0;
+        }
+
+        .delete-summary p {
+            font-size: 11px;
+            color: var(--muted);
+            margin-bottom: 7px;
+        }
+
+        .delete-summary strong {
+            font-size: 16px;
+        }
+
+        .delete-actions {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .delete-actions .btn {
+            flex: 1;
+        }
+
+        /* ========================================
+           FOOTER
+        ======================================== */
+
+        .site-footer {
+            padding: 20px 30px;
+            background: var(--surface);
+            border-top: 1px solid var(--border);
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        .footer-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* ========================================
+           RESPONSIVE DESIGN
+        ======================================== */
+
+        @media (max-width: 1200px) {
+            .filter-panel {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .filter-search {
+                grid-column: 1 / -1;
+            }
+
+            .filter-actions {
+                grid-column: 1 / -1;
+                justify-content: flex-end;
+            }
+        }
+
+        @media (max-width: 992px) {
+            body {
+                padding-left: 0;
+            }
+
+            .sidebar {
+                transform: translateX(-100%);
+            }
+
+            .sidebar.open {
+                transform: translateX(0);
+            }
+
+            .menu-toggle {
+                display: grid;
+            }
+
+            .sidebar-overlay.open {
+                display: block;
+                position: fixed;
+                inset: 0;
+                background: rgba(0,0,0,0.4);
+                z-index: 1040;
+            }
+
+            main {
+                padding: 22px;
+            }
+
+            .header-inner {
+                padding: 14px 22px;
+            }
+        }
+
+        @media (max-width: 650px) {
+            .summary-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .page-heading {
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 22px;
+            }
+
+            .student-form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .filter-panel {
+                grid-template-columns: 1fr;
+                margin: 0 14px 15px;
+            }
+
+            .clock-container,
+            .profile-details {
+                display: none;
+            }
+
+            .header-actions {
+                gap: 8px;
+            }
+
+            .header-inner {
+                padding: 12px 15px;
+            }
+
+            main {
+                padding: 17px;
+            }
+
+            .form-content {
+                padding: 20px;
+            }
+
+            .student-form-actions {
+                padding: 17px;
+            }
+
+            .footer-inner {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .delete-card {
+                padding: 24px;
+            }
+
+            .delete-actions {
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+
+    {% block extra_css %}{% endblock %}
+</head>
+
+<body class="{% block body_class %}{% endblock %}">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="sidebar-brand">
+            <div class="logo-box">
+                <i class="bi bi-mortarboard-fill"></i>
+            </div>
+
+            <div>
+                <h2 class="brand-title">PQA</h2>
+                <span class="brand-subtitle">
+                    Academic Management
+                </span>
+            </div>
+        </div>
+
+        <p class="navigation-label">WORKSPACE</p>
+
+        <nav>
+
+            <a href="{% url 'portal_home' %}"
+               class="sidebar-link {% if request.resolver_match.url_name == 'portal_home' %}active{% endif %}">
+
+                <i class="bi bi-grid-1x2"></i>
+                <span>Overview</span>
+                <i class="bi bi-chevron-right arrow"></i>
+            </a>
+
+            <a href="{% url 'student_list' %}"
+               class="sidebar-link {% if 'student' in request.resolver_match.url_name %}active{% endif %}">
+
+                <i class="bi bi-mortarboard"></i>
+                <span>Students</span>
+                <i class="bi bi-chevron-right arrow"></i>
+            </a>
+
+            <a href="{% url 'teacher_list' %}"
+               class="sidebar-link {% if 'teacher' in request.resolver_match.url_name %}active{% endif %}">
+
+                <i class="bi bi-person-video3"></i>
+                <span>Teachers</span>
+                <i class="bi bi-chevron-right arrow"></i>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="sidebar-info">
+                <i class="bi bi-stars"></i>
+
+                <h6>Academic Workspace</h6>
+
+                <p>
+                    Organize academic information in one
+                    simple and connected workspace.
+                </p>
+            </div>
+
+            <div class="sidebar-copyright">
+                PQA Information Systems
+            </div>
+
+        </div>
+
+    </aside>
+
+    <div class="sidebar-overlay"
+         id="sidebarOverlay"
+         onclick="toggleSidebar()">
+    </div>
+
+    <!-- HEADER -->
+
+    <header class="site-header">
+
+        <div class="header-inner">
+
+            <div class="header-left">
+
+                <button class="icon-button menu-toggle"
+                        onclick="toggleSidebar()"
+                        type="button"
+                        aria-label="Toggle navigation">
+
+                    <i class="bi bi-list"></i>
+                </button>
+
+                <div>
+                    <div class="header-label">
+                        {% block header_note %}
+                        Academic Workspace
+                        {% endblock %}
+                    </div>
+
+                    <a class="brand"
+                       href="{% url 'portal_home' %}">
+
+                        {% block brand_name %}
+                        Student Information System
+                        {% endblock %}
+
+                    </a>
+                </div>
+
+            </div>
+
+            <div class="header-actions">
+
+                <div class="clock-container">
+                    <div id="live-clock"></div>
+                    <div id="live-date"></div>
+                </div>
+
+                <button class="icon-button"
+                        id="themeButton"
+                        onclick="toggleTheme()"
+                        type="button"
+                        title="Switch theme"
+                        aria-label="Switch light or dark mode">
+
+                    <i class="bi bi-moon-stars"
+                       id="themeIcon"></i>
+                </button>
+
+                <div class="profile">
+
+                    <div class="profile-avatar">
+                        <i class="bi bi-person"></i>
+                    </div>
+
+                    <div class="profile-details">
+                        <div class="profile-name">
+                            Workspace
+                        </div>
+
+                        <div class="profile-role">
+                            Academic Portal
+                        </div>
+                    </div>
+
+                </div>
+
+                {% block exit_link %}{% endblock %}
+
+            </div>
+
+        </div>
+
+    </header>
+
+    <!-- MAIN CONTENT -->
+
+    <main>
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert
+                    {% if message.tags == 'error' %}
+                        alert-danger
+                    {% else %}
+                        alert-{{ message.tags|default:'info' }}
+                    {% endif %}
+                    alert-dismissible fade show">
+
+                    {{ message }}
+
+                    <button type="button"
+                            class="btn-close"
+                            data-bs-dismiss="alert">
+                    </button>
+
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        {% block content %}{% endblock %}
+
+    </main>
+
+    <!-- FOOTER -->
+
+    <footer class="site-footer">
+
+        <div class="footer-inner">
+
+            <span>
+                &copy; 2026 PQA Information Systems.
+                All rights reserved.
+            </span>
+
+            <span>
+                <i class="bi bi-mortarboard"></i>
+                Academic Management Portal
+            </span>
+
+        </div>
+
+    </footer>
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+        // Real-time clock and date
+
+        function updateClock() {
+            const now = new Date();
+
+            document.getElementById("live-clock").textContent =
+                now.toLocaleTimeString("en-PH", {
+                    hour: "2-digit",
+                    minute: "2-digit",
+                    second: "2-digit",
+                    hour12: true
+                });
+
+            document.getElementById("live-date").textContent =
+                now.toLocaleDateString("en-PH", {
+                    weekday: "short",
+                    month: "long",
+                    day: "numeric",
+                    year: "numeric"
+                });
+        }
+
+        updateClock();
+        setInterval(updateClock, 1000);
+
+
+        // Light and dark mode
+
+        function applyTheme(theme) {
+            const dark = theme === "dark";
+
+            document.body.classList.toggle("dark-mode", dark);
+
+            document.getElementById("themeIcon").className =
+                dark ? "bi bi-sun" : "bi bi-moon-stars";
+
+            document.getElementById("themeButton")
+                .setAttribute("aria-pressed", String(dark));
+        }
+
+        function toggleTheme() {
+            const isDark =
+                document.body.classList.contains("dark-mode");
+
+            const theme = isDark ? "light" : "dark";
+
+            applyTheme(theme);
+            localStorage.setItem("pqa-theme", theme);
+        }
+
+        applyTheme(
+            localStorage.getItem("pqa-theme") || "light"
+        );
+
+
+        // Responsive sidebar
+
+        function toggleSidebar() {
+            document.getElementById("sidebar")
+                .classList.toggle("open");
+
+            document.getElementById("sidebarOverlay")
+                .classList.toggle("open");
+        }
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+    {% block extra_js %}{% endblock %}
+
+</body>
+</html>

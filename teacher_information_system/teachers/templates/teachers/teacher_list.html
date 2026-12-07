@@ -1,0 +1,548 @@
+
+{% extends 'teachers/base.html' %}
+
+{% block header_note %}
+Workspace / Teachers
+{% endblock %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <!-- PAGE HEADING -->
+
+    <section class="page-heading">
+
+        <div>
+
+            <p class="eyebrow">
+                <i class="bi bi-person-video3"></i>
+                ACADEMIC MANAGEMENT
+            </p>
+
+            <h1>Teacher Directory</h1>
+
+            <p class="page-description">
+                View, organize, and manage faculty
+                information in one place.
+            </p>
+
+        </div>
+
+        <a href="{% url 'teacher_create' %}"
+           class="btn btn-primary">
+
+            <i class="bi bi-person-plus"></i>
+            Add New Teacher
+
+        </a>
+
+    </section>
+
+    <!-- SUMMARY CARDS -->
+
+    <section class="summary-grid"
+             aria-label="Teacher summary">
+
+        <!-- Total Teachers -->
+
+        <article class="summary-card">
+
+            <div class="summary-card-top">
+
+                <span>Total Teachers</span>
+
+                <div class="summary-icon">
+                    <i class="bi bi-people"></i>
+                </div>
+
+            </div>
+
+            <strong>{{ total_teachers }}</strong>
+
+            <p>Registered teacher records</p>
+
+        </article>
+
+        <!-- Departments -->
+
+        <article class="summary-card">
+
+            <div class="summary-card-top">
+
+                <span>Departments</span>
+
+                <div class="summary-icon">
+                    <i class="bi bi-building"></i>
+                </div>
+
+            </div>
+
+            <strong>{{ total_departments }}</strong>
+
+            <p>Academic departments represented</p>
+
+        </article>
+
+        <!-- Search Results -->
+
+        <article class="summary-card">
+
+            <div class="summary-card-top">
+
+                <span>Search Results</span>
+
+                <div class="summary-icon">
+                    <i class="bi bi-search"></i>
+                </div>
+
+            </div>
+
+            <strong>{{ result_count }}</strong>
+
+            <p>Records matching your filters</p>
+
+        </article>
+
+    </section>
+
+    <!-- TEACHER RECORDS -->
+
+    <section class="records-panel">
+
+        <div class="records-heading">
+
+            <div>
+
+                <h2>
+                    <i class="bi bi-person-lines-fill"></i>
+                    Teacher Records
+                </h2>
+
+                <p>
+                    {{ result_count }}
+                    teacher{{ result_count|pluralize }} found
+                </p>
+
+            </div>
+
+            {% if teachers.paginator.num_pages > 1 %}
+
+                <span class="page-status">
+
+                    Page {{ teachers.number }}
+                    of {{ teachers.paginator.num_pages }}
+
+                </span>
+
+            {% endif %}
+
+        </div>
+
+        <!-- SEARCH AND FILTER -->
+
+        <form method="GET"
+              action="{% url 'teacher_list' %}"
+              class="filter-panel teacher-filter">
+
+            <!-- Search Teachers -->
+
+            <div class="filter-search">
+
+                <label for="teacher-search">
+                    Search Teachers
+                </label>
+
+                <div class="search-input">
+
+                    <i class="bi bi-search"></i>
+
+                    <input
+                        id="teacher-search"
+                        type="search"
+                        name="q"
+                        class="form-control"
+                        placeholder="Search name, email, or teacher ID..."
+                        value="{{ search_query }}"
+                    >
+
+                </div>
+
+            </div>
+
+            <!-- Department Filter -->
+
+            <div class="filter-select">
+
+                <label for="department-filter">
+                    Department
+                </label>
+
+                <select
+                    id="department-filter"
+                    name="department"
+                    class="form-select"
+                >
+
+                    <option value="">
+                        All Departments
+                    </option>
+
+                    {% for department in departments %}
+
+                        <option
+                            value="{{ department }}"
+                            {% if department_filter == department %}
+                                selected
+                            {% endif %}
+                        >
+
+                            {{ department }}
+
+                        </option>
+
+                    {% endfor %}
+
+                </select>
+
+            </div>
+
+            <!-- Filter Buttons -->
+
+            <div class="filter-actions">
+
+                <button type="submit"
+                        class="btn btn-primary">
+
+                    <i class="bi bi-funnel"></i>
+                    Filter
+
+                </button>
+
+                <a href="{% url 'teacher_list' %}"
+                   class="btn btn-secondary">
+
+                    <i class="bi bi-arrow-clockwise"></i>
+                    Clear
+
+                </a>
+
+            </div>
+
+        </form>
+
+        <!-- TEACHER TABLE -->
+
+        <div class="table-responsive">
+
+            <table class="table align-middle">
+
+                <thead>
+
+                    <tr>
+                        <th>Teacher Information</th>
+                        <th>Email Address</th>
+                        <th>Department</th>
+                        <th>Contact Number</th>
+                        <th>Actions</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for teacher in teachers %}
+
+                        <tr>
+
+                            <!-- Teacher Name and ID -->
+
+                            <td>
+
+                                <div class="student-name-cell">
+
+                                    <div class="student-avatar">
+
+                                        {{ teacher.first_name|slice:":1"|upper }}{{ teacher.last_name|slice:":1"|upper }}
+
+                                    </div>
+
+                                    <div>
+
+                                        <div class="student-fullname">
+
+                                            {{ teacher.first_name }}
+                                            {{ teacher.last_name }}
+
+                                        </div>
+
+                                        <div class="teacher-id-cell">
+
+                                            ID: {{ teacher.teacher_id }}
+
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                            </td>
+
+                            <!-- Email Address -->
+
+                            <td>
+
+                                {{ teacher.email }}
+
+                            </td>
+
+                            <!-- Department -->
+
+                            <td>
+
+                                <span class="department-badge">
+
+                                    <i class="bi bi-building"></i>
+
+                                    {{ teacher.department }}
+
+                                </span>
+
+                            </td>
+
+                            <!-- Contact Number -->
+
+                            <td class="contact-cell">
+
+                                {% if teacher.contact_number %}
+
+                                    <i class="bi bi-telephone"></i>
+
+                                    {{ teacher.contact_number }}
+
+                                {% else %}
+
+                                    <span style="color: var(--muted);">
+                                        Not provided
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+                            <!-- Actions -->
+
+                            <td class="action-cell">
+
+                                <div class="action-buttons">
+
+                                    <a href="{% url 'teacher_update' teacher.pk %}"
+                                       class="btn btn-warning btn-sm"
+                                       title="Edit teacher">
+
+                                        <i class="bi bi-pencil-square"></i>
+                                        Edit
+
+                                    </a>
+
+                                    <a href="{% url 'teacher_delete' teacher.pk %}"
+                                       class="btn btn-danger btn-sm"
+                                       title="Delete teacher">
+
+                                        <i class="bi bi-trash3"></i>
+                                        Delete
+
+                                    </a>
+
+                                </div>
+
+                            </td>
+
+                        </tr>
+
+                    {% empty %}
+
+                        <tr>
+
+                            <td colspan="5" class="empty-state">
+
+                                <i class="bi bi-inbox"></i>
+
+                                <strong>No teachers found</strong>
+
+                                <p class="mt-2 mb-0">
+
+                                    Try changing your search filters
+                                    or add a new teacher record.
+
+                                </p>
+
+                            </td>
+
+                        </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <!-- PAGINATION -->
+
+        {% if teachers.paginator.num_pages > 1 %}
+
+        <div class="pagination-container">
+
+            <span class="page-status">
+
+                Showing {{ teachers.start_index }}
+                to {{ teachers.end_index }}
+                of {{ result_count }} teachers
+
+            </span>
+
+            <nav aria-label="Teacher list pages">
+
+                <ul class="pagination">
+
+                    <!-- First Page -->
+
+                    <li class="page-item
+                        {% if not teachers.has_previous %}
+                            disabled
+                        {% endif %}">
+
+                        {% if teachers.has_previous %}
+
+                            <a class="page-link"
+                               href="{% querystring page=1 %}">
+
+                                First
+
+                            </a>
+
+                        {% else %}
+
+                            <span class="page-link">
+                                First
+                            </span>
+
+                        {% endif %}
+
+                    </li>
+
+                    <!-- Previous Page -->
+
+                    <li class="page-item
+                        {% if not teachers.has_previous %}
+                            disabled
+                        {% endif %}">
+
+                        {% if teachers.has_previous %}
+
+                            <a class="page-link"
+                               href="{% querystring page=teachers.previous_page_number %}"
+                               aria-label="Previous page">
+
+                                <i class="bi bi-chevron-left"></i>
+
+                            </a>
+
+                        {% else %}
+
+                            <span class="page-link">
+                                <i class="bi bi-chevron-left"></i>
+                            </span>
+
+                        {% endif %}
+
+                    </li>
+
+                    <!-- Page Numbers -->
+
+                    {% for page_number in teachers.paginator.page_range %}
+
+                        <li class="page-item
+                            {% if teachers.number == page_number %}
+                                active
+                            {% endif %}">
+
+                            <a class="page-link"
+                               href="{% querystring page=page_number %}">
+
+                                {{ page_number }}
+
+                            </a>
+
+                        </li>
+
+                    {% endfor %}
+
+                    <!-- Next Page -->
+
+                    <li class="page-item
+                        {% if not teachers.has_next %}
+                            disabled
+                        {% endif %}">
+
+                        {% if teachers.has_next %}
+
+                            <a class="page-link"
+                               href="{% querystring page=teachers.next_page_number %}"
+                               aria-label="Next page">
+
+                                <i class="bi bi-chevron-right"></i>
+
+                            </a>
+
+                        {% else %}
+
+                            <span class="page-link">
+                                <i class="bi bi-chevron-right"></i>
+                            </span>
+
+                        {% endif %}
+
+                    </li>
+
+                    <!-- Last Page -->
+
+                    <li class="page-item
+                        {% if not teachers.has_next %}
+                            disabled
+                        {% endif %}">
+
+                        {% if teachers.has_next %}
+
+                            <a class="page-link"
+                               href="{% querystring page=teachers.paginator.num_pages %}">
+
+                                Last
+
+                            </a>
+
+                        {% else %}
+
+                            <span class="page-link">
+                                Last
+                            </span>
+
+                        {% endif %}
+
+                    </li>
+
+                </ul>
+
+            </nav>
+
+        </div>
+
+        {% endif %}
+
+    </section>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,87 @@
+﻿{% extends 'students/base.html' %}
+
+{% block brand_name %}
+Teacher Information System
+{% endblock %}
+
+{% block header_note %}
+Workspace / Teachers
+{% endblock %}
+
+{% block extra_css %}
+
+<style>
+    /* Teacher-specific layout */
+
+    .teacher-filter {
+        grid-template-columns:
+            minmax(200px, 2fr)
+            minmax(150px, 1fr)
+            auto;
+    }
+
+    .teacher-form input[readonly] {
+        background: var(--background);
+        color: var(--primary);
+        font-weight: 700;
+        cursor: not-allowed;
+    }
+
+    .teacher-form .form-text {
+        color: var(--muted);
+        font-size: 11px;
+        line-height: 1.6;
+        margin-top: 7px;
+    }
+
+    .teacher-id-cell {
+        color: var(--muted);
+        font-size: 11px;
+        margin-top: 4px;
+    }
+
+    .department-badge {
+        display: inline-block;
+        padding: 7px 11px;
+        border-radius: 7px;
+        background: var(--soft-purple);
+        color: var(--text);
+        font-size: 11px;
+        font-weight: 600;
+    }
+
+    .contact-cell {
+        white-space: nowrap;
+    }
+
+    .contact-cell i {
+        color: var(--primary);
+        margin-right: 5px;
+    }
+
+    @media (max-width: 1200px) {
+        .teacher-filter {
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .teacher-filter .filter-search {
+            grid-column: auto;
+        }
+
+        .teacher-filter .filter-actions {
+            grid-column: 1 / -1;
+        }
+    }
+
+    @media (max-width: 650px) {
+        .teacher-filter {
+            grid-template-columns: 1fr;
+        }
+
+        .teacher-filter .filter-actions {
+            justify-content: flex-start;
+        }
+    }
+</style>
+
+{% endblock %}
