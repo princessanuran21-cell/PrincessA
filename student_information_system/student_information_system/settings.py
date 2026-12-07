@@ -11,6 +11,7 @@ https://docs.djangoproject.com/en/6.1/ref/settings/
 """
 import os
 import sys
+import dj_database_url
 from pathlib import Path
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
@@ -91,14 +92,10 @@ WSGI_APPLICATION = 'student_information_system.wsgi.application'
 # }
 
 DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.postgresql',
-        'NAME': 'student_information_db',
-        'USER': 'django_user',
-        'PASSWORD': 'P@ssw0rd',
-        'HOST': 'localhost',
-        'PORT': '5432',
-    },
+    'default': dj_database_url.config(
+        default=f'sqlite:///{BASE_DIR / "db.sqlite3"}',
+        conn_max_age=600,
+    ),
 
     'teachers': {
         'ENGINE': 'django.db.backends.postgresql',
@@ -109,8 +106,6 @@ DATABASES = {
         'PORT': '5432',
     }
 }
-
-DATABASES['teachers']['PASSWORD'] = DATABASES['default']['PASSWORD']
 
 # DATABASES = {
 #     'default': {
