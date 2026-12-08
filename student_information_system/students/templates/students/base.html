@@ -1174,6 +1174,8 @@
 </head>
 
 <body class="{% block body_class %}{% endblock %}">
+    {% url 'portal_home' as portal_url %}
+    {% url 'student_list' as student_list_url %}
 
     <!-- SIDEBAR -->
 
@@ -1196,21 +1198,25 @@
 
         <nav>
 
-            <a href="{% url 'portal_home' %}"
+            {% if portal_url %}
+            <a href="{{ portal_url }}"
                class="sidebar-link {% if request.resolver_match.url_name == 'portal_home' %}active{% endif %}">
 
                 <i class="bi bi-grid-1x2"></i>
                 <span>Overview</span>
                 <i class="bi bi-chevron-right arrow"></i>
             </a>
+            {% endif %}
 
-            <a href="{% url 'student_list' %}"
+            {% if student_list_url %}
+            <a href="{{ student_list_url }}"
                class="sidebar-link {% if 'student' in request.resolver_match.url_name %}active{% endif %}">
 
                 <i class="bi bi-mortarboard"></i>
                 <span>Students</span>
                 <i class="bi bi-chevron-right arrow"></i>
             </a>
+            {% endif %}
 
             <a href="{% url 'teacher_list' %}"
                class="sidebar-link {% if 'teacher' in request.resolver_match.url_name %}active{% endif %}">
@@ -1272,7 +1278,7 @@
                     </div>
 
                     <a class="brand"
-                       href="{% url 'portal_home' %}">
+                       href="{% if portal_url %}{{ portal_url }}{% else %}{% url 'teacher_list' %}{% endif %}">
 
                         {% block brand_name %}
                         Student Information System

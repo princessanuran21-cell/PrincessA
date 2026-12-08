@@ -59,7 +59,7 @@ ROOT_URLCONF = 'teacher_information_system.urls'
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': [],
+        'DIRS': [BASE_DIR.parent / 'student_information_system' / 'students' / 'templates'],
         'APP_DIRS': True,
         'OPTIONS': {
             'context_processors': [
