@@ -53,6 +53,7 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
+    'whitenoise.middleware.WhiteNoiseMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
@@ -96,38 +97,20 @@ DATABASES = {
         default=f'sqlite:///{BASE_DIR / "db.sqlite3"}',
         conn_max_age=600,
     ),
-
-    'teachers': {
-        'ENGINE': 'django.db.backends.postgresql',
-        'NAME': 'teacher_information_db',
-        'USER': 'django_user',
-        'PASSWORD': 'password12345',
-        'HOST': 'localhost',
-        'PORT': '5432',
-    }
+    # The standalone teacher project uses this same file by default.
+    'teachers': dj_database_url.config(
+        env='TEACHER_DATABASE_URL',
+        default=f'sqlite:///{TEACHER_APP_DIR / "db.sqlite3"}',
+        conn_max_age=600,
+    ),
 }
 
-# DATABASES = {
-#     'default': {
-#         'ENGINE': 'django.db.backends.postgresql',
-#         'NAME': os.environ.get('DB_NAME','student_information_db'),
-#         'USER': os.environ.get('DB_USER','django_user'),
-#         'PASSWORD': os.environ.get('DB_PASSWORD','P@ssw0rd'),
-#         'HOST': os.environ.get('DB_HOST','localhost'),
-#         'PORT': os.environ.get('DB_PORT','5432'),
-#     }
-# }
-
-# DATABASES['teachers'] = {
-#     'ENGINE': 'django.db.backends.postgresql',
-#     'NAME': os.environ.get('TEACHER_DB_NAME', 'teacher_information_db'),
-#     'USER': os.environ.get('TEACHER_DB_USER', 'django_user'),
-#     'PASSWORD': os.environ.get('TEACHER_DB_PASSWORD', 'password12345'),
-#     'HOST': os.environ.get('TEACHER_DB_HOST', 'localhost'),
-#     'PORT': os.environ.get('TEACHER_DB_PORT', '5432'),
-# }
-
-DATABASE_ROUTERS = ['student_information_system.db_router.TeacherDatabaseRouter']
+# Locally, teacher records use the separate teacher database.
+# On Render, both apps use the same PostgreSQL database.
+DATABASE_ROUTERS = (
+    [] if os.environ.get('RENDER')
+    else ['student_information_system.db_router.TeacherDatabaseRouter']
+)
 
 # Password validation
 # https://docs.djangoproject.com/en/6.1/ref/settings/#auth-password-validators
@@ -163,7 +146,8 @@ USE_TZ = True
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/6.1/howto/static-files/
 
-STATIC_URL = 'static/'
+STATIC_URL = '/static/'
+STATIC_ROOT = BASE_DIR / 'staticfiles'
 
 
 # Email

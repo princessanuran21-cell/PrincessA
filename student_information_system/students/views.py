@@ -23,7 +23,7 @@ def student_create(request):
     )
 
 def student_list(request):
-    students = Student.objects.all()
+    students = Student.objects.order_by("last_name", "first_name", "middle_name")
     search_query = request.GET.get("q", "").strip()
     course_filter = request.GET.get("course", "")
     year_level_filter = request.GET.get("year_level", "")

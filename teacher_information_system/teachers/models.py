@@ -8,7 +8,7 @@ def next_teacher_id():
     previous_ids = Teacher.objects.filter(teacher_id__startswith=prefix).values_list('teacher_id', flat=True)
     next_number = max(
         (int(value.rsplit('-', 1)[-1]) for value in previous_ids if value.rsplit('-', 1)[-1].isdigit()),
-        default=10,
+        default=0,
     ) + 1
     return f'{prefix}{next_number:03d}'
 
